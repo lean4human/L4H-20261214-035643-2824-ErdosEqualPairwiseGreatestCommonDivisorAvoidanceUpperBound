@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-035643-2824-ErdosEqualPairwiseGreatestCommonDivisorAvoidanceUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "645a4f5d75935ba6a63c51454b1fd6b859372a241950812ffeef8a3d6ea1c938",
+      "source": {
+        "revision": "a63732d6b0d4e1b37e86cade2cd2bef71f6e8609",
+        "path": "README.md",
+        "sha256": "1a0253765d573e5781a3538b89f3ef16855d23477c58405645e5211f0688c1a0",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1970), §1, printed pp. 123–124, equation (1) and the conjecture immediately following it. See also Erdős (1964), printed p. 645, equation (7), and Erdős (1973), §4, printed p. 123, equation (4.1) for three elements.",
+        "prior_credit": "Paul Erdős proved the lower-bound scale in his 1964 paper and gave a weaker upper bound in the same theorem. Abbott and Hanson improved that upper bound in 1970, as recorded in Erdős’s 1973 survey. The conjectural upper bound on the lower-bound scale is attributed to Erdős."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed $r\\ge 3$, is there a real constant $C_r>0$ such that for all sufficiently large $N$,\n\n$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
+          "title": "Erdős Problem 535 on the Size of Sets Avoiding Equal Pairwise Greatest Common Divisors",
+          "value": "The target asks whether the extremal size for avoiding a fixed number of integers with equal pairwise greatest common divisors has the growth scale of Erdős’s lower bound."
+        },
+        "zh": {
+          "statement": "对每个固定的 $r\\ge 3$，是否存在实常数 $C_r>0$，使得当 $N$ 充分大时恒有\n\n$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
+          "title": "避免两两最大公因数相同的整数集合的规模上界（Erdős 问题 535）",
+          "value": "该命题检验在排除固定个数、两两最大公因数均相同的整数后，集合最大基数的增长尺度是否与 Erdős 的下界一致。"
+        }
+      }
+    }
+  }
 }
