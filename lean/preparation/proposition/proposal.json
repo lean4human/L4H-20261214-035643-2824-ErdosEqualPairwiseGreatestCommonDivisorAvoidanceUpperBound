@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\ge 3$ and $N\\ge 1$ be integers. Let $f_r(N)$ be the largest cardinality of a subset $A$ of $\\{1,\\ldots,N\\}$ containing no $r$-element subset $S$ whose distinct pairs all have the same greatest common divisor.",
+      "id": "finite-extremum",
+      "lean_fragment": "let f : ℕ → ℕ → ℕ := fun r N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧\n    (∀ S ⊆ A, S.card = r →\n      ¬ (∃ d, (S : Set ℕ).Pairwise (fun a b => Nat.gcd a b = d))) ∧\n    A.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意恰有 $r$ 个元素的子集 $S\\subseteq A$，不存在一个整数 $d$，使得对 $S$ 中任意两个不同的元素 $a,b$ 都有 $\\gcd(a,b)=d$。",
+      "id": "avoidance-of-r-subsets",
+      "lean_fragment": "∀ S ⊆ A, S.card = r →\n      ¬ (∃ d, (S : Set ℕ).Pairwise (fun a b => Nat.gcd a b = d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a subset $S$ would admit one integer $d$ with $\\gcd(a,b)=d$ for all distinct $a,b\\in S$.",
+      "id": "common-gcd-of-distinct-pairs",
+      "lean_fragment": "∃ d, (S : Set ℕ).Pairwise (fun a b => Nat.gcd a b = d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $r\\ge 3$, is there a real constant $C_r>0$",
+      "id": "fixed-r-and-positive-constant",
+      "lean_fragment": "∀ (r : ℕ), 3 ≤ r →\n  ∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得当 $N$ 充分大时恒有",
+      "id": "eventual-natural-interval-length",
+      "lean_fragment": "Filter.Eventually\n      (fun N : ℕ => (f r N : ℝ) ≤ (N : ℝ) ^ (c / Real.log (Real.log (N : ℝ))))\n      Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
+      "id": "upper-bound-scale",
+      "lean_fragment": "(f r N : ℝ) ≤ (N : ℝ) ^ (c / Real.log (Real.log (N : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定的 $r\\ge 3$，是否存在实常数 $C_r>0$，使得当 $N$ 充分大时恒有\n\n$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
+      "id": "proof-and-disproof",
+      "lean_fragment": "∀ (r : ℕ), 3 ≤ r →\n  ∃ c : ℝ, 0 < c ∧\n    Filter.Eventually\n      (fun N : ℕ => (f r N : ℝ) ≤ (N : ℝ) ^ (c / Real.log (Real.log (N : ℝ))))\n      Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5ff5b3fbaf8e508fd0f731e2d16064b0c993d72",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the extremal function, allows the positive constant to depend on the number of selected integers, and fixes the eventual upper bound whose truth or falsity a submission must verify.",
+      "credit": "Paul Erdős proposed the bound, proved the lower-bound scale, and gave an earlier upper bound. H. L. Abbott and D. Hanson improved the upper bound in 1970.",
+      "motivation": "Erdős found large sets of integers that avoid a fixed number of members with the same greatest common divisor across every pair. He asked whether the scale of his construction also bounds the largest such sets from above.",
+      "statement": "For every fixed $r\\ge 3$, is there a real constant $C_r>0$ such that for all sufficiently large $N$,\n\n$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
+      "title": "Erdős Problem 535 on the Size of Sets Avoiding Equal Pairwise Greatest Common Divisors"
+    },
+    "zh": {
+      "contribution": "本站用 Lean 固定避开集合的最大基数、依赖于选取个数的正常数和对充分大整数成立的上界，供提交者证明或否证。",
+      "credit": "Paul Erdős 提出了该猜想，证明了下界并给出较弱的上界。H. L. Abbott 和 D. Hanson 于 1970 年改进了上界。",
+      "motivation": "Erdős 构造了规模较大的整数集合，其中找不到固定个数的元素使所有不同对的最大公因数相同。他猜测这类集合的最大规模也受同一增长尺度的上界控制。",
+      "statement": "对每个固定的 $r\\ge 3$，是否存在实常数 $C_r>0$，使得当 $N$ 充分大时恒有\n\n$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
+      "title": "避免两两最大公因数相同的整数集合的规模上界（Erdős 问题 535）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-035643-2824-ErdosEqualPairwiseGreatestCommonDivisorAvoidanceUpperBound",
+  "review_scope": {
+    "boundary_cases": "N 小于 r 时整个区间可取，故最大基数为 N。Lean 还把 N 等于零纳入函数的定义域，此时区间为空。最终量词可把阈值提高至至少三，使双重自然对数为正。",
+    "correspondence": {
+      "conclusion": "每个 r 可选择一个正实常数，此后存在整数阈值，使所有不小于阈值的 N 满足实数上界。常数在 N 的最终量词之外，实幂指数是常数除以两次自然对数。",
+      "correspondence": "在充分大的 N 上，指数函数形式与 N 的实数次幂相等。把正常数增大即可由弱界得到严格界，并吸收 1964 年强制阈值与最大避开基数相差的一。",
+      "definitions": "自然数有限集合对应正整数的严格递增序列。`Finset.Icc 1 N` 对应闭区间，最大避开基数用所有可取基数的自然数上确界表示，空集给出可取值零，区间基数 N 给出上界。",
+      "hypotheses": "参数 r 为任意固定且至少为三的自然数。A 在区间内，S 是 A 中恰有 r 个成员的子集。禁形要求一个共同的 d 对 S 中每一对不同元素都满足最大公因数等式。",
+      "reviewer": "site-review-IsK5-i-0EJUqAS284YfGqDBCBP5Vgvzv0fcTcawv8z0",
+      "scope": "冻结目标对应 Erdős 问题 535 注释中的一般参数上界猜想。1973 年式（4.1）对应 r 等于三的特例。1964 年式（8）的极限和值，以及 1973 年式（4.2）、（4.3）和等最小公倍数问题，各有独立的结论或条件。",
+      "source_statement": "Erdős 于 1970 年第 1 节印本第 123 页定义一般参数的最大避开基数，第 124 页式（1）之后称下界应给出其正确增长尺度，并指回 1964 年论文。1964 年第 645 页式（7）写出一般参数所需的上界尺度。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib，局部展开最大避开基数。静态对应可逐字复核，正式 elaboration 和目标准入以同一题仓、PR 与固定提交的必需 CI 及对应运行和尝试的产物为准。",
+    "domains": "r、N、基数和 Nat.gcd 值都在自然数中。A、S 是有限集合，外层常数和不等式在实数中。题面允许 d 写成整数，任何满足条件的 d 都等于某个正整数对的最大公因数。",
+    "nonvacuity": "A 取空集时可取基数集合包含零，每个可取基数都不超过 N。N 至少为 r 时，初段区间的所有 r 元子集进入检查，且 N 至少为 r−1 时已有 r−1 元的避开集合。",
+    "preparer": "site-publication-d5ff5b3fbaf8e508fd0f731e2d16064b0c993d72",
+    "reviewer": "site-review-IsK5-i-0EJUqAS284YfGqDBCBP5Vgvzv0fcTcawv8z0",
+    "source_sha256": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f",
+    "target_digest": "645a4f5d75935ba6a63c51454b1fd6b859372a241950812ffeef8a3d6ea1c938"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős (1970), §1, printed pp. 123–124, equation (1) and the conjecture immediately following it. See also Erdős (1964), printed p. 645, equation (7), and Erdős (1973), §4, printed p. 123, equation (4.1) for three elements.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proved the lower-bound scale in his 1964 paper and gave a weaker upper bound in the same theorem. Abbott and Hanson improved that upper bound in 1970, as recorded in Erdős’s 1973 survey. The conjectural upper bound on the lower-bound scale is attributed to Erdős.",
+    "revision": "d5ff5b3fbaf8e508fd0f731e2d16064b0c993d72",
+    "sha256": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f"
+  },
+  "source_digest": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f",
+  "sources": {
+    "README.md": {
+      "sha256": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ → ℕ := fun r N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧\n    (∀ S ⊆ A, S.card = r →\n      ¬ (∃ d, (S : Set ℕ).Pairwise (fun a b => Nat.gcd a b = d))) ∧\n    A.card = k}\n∀ (r : ℕ), 3 ≤ r →\n  ∃ c : ℝ, 0 < c ∧\n    Filter.Eventually\n      (fun N : ℕ => (f r N : ℝ) ≤ (N : ℝ) ^ (c / Real.log (Real.log (N : ℝ))))\n      Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "645a4f5d75935ba6a63c51454b1fd6b859372a241950812ffeef8a3d6ea1c938"
+  },
+  "target_id": "proposition"
+}
