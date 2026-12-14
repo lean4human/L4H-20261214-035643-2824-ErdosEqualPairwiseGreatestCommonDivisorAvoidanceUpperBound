@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "645a4f5d75935ba6a63c51454b1fd6b859372a241950812ffeef8a3d6ea1c938",
-      "source": {
-        "revision": "d5ff5b3fbaf8e508fd0f731e2d16064b0c993d72",
-        "path": "README.md",
-        "sha256": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős (1970), §1, printed pp. 123–124, equation (1) and the conjecture immediately following it. See also Erdős (1964), printed p. 645, equation (7), and Erdős (1973), §4, printed p. 123, equation (4.1) for three elements.",
-        "prior_credit": "Paul Erdős proved the lower-bound scale in his 1964 paper and gave a weaker upper bound in the same theorem. Abbott and Hanson improved that upper bound in 1970, as recorded in Erdős’s 1973 survey. The conjectural upper bound on the lower-bound scale is attributed to Erdős."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed $r\\ge 3$, is there a real constant $C_r>0$ such that for all sufficiently large $N$,\n\n$$f_r(N)\\le N^{\\,C_r/\\log\\log N}\\,?$$",
@@ -35,7 +23,43 @@
           "title": "避免两两最大公因数相同的整数集合的规模上界（Erdős 问题 535）",
           "value": "该命题检验在排除固定个数、两两最大公因数均相同的整数后，集合最大基数的增长尺度是否与 Erdős 的下界一致。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N 小于 r 时整个区间可取，故最大基数为 N。Lean 还把 N 等于零纳入函数的定义域，此时区间为空。最终量词可把阈值提高至至少三，使双重自然对数为正。",
+        "correspondence": {
+          "conclusion": "每个 r 可选择一个正实常数，此后存在整数阈值，使所有不小于阈值的 N 满足实数上界。常数在 N 的最终量词之外，实幂指数是常数除以两次自然对数。",
+          "correspondence": "在充分大的 N 上，指数函数形式与 N 的实数次幂相等。把正常数增大即可由弱界得到严格界，并吸收 1964 年强制阈值与最大避开基数相差的一。",
+          "definitions": "自然数有限集合对应正整数的严格递增序列。`Finset.Icc 1 N` 对应闭区间，最大避开基数用所有可取基数的自然数上确界表示，空集给出可取值零，区间基数 N 给出上界。",
+          "hypotheses": "参数 r 为任意固定且至少为三的自然数。A 在区间内，S 是 A 中恰有 r 个成员的子集。禁形要求一个共同的 d 对 S 中每一对不同元素都满足最大公因数等式。",
+          "reviewer": "site-review-IsK5-i-0EJUqAS284YfGqDBCBP5Vgvzv0fcTcawv8z0",
+          "scope": "冻结目标对应 Erdős 问题 535 注释中的一般参数上界猜想。1973 年式（4.1）对应 r 等于三的特例。1964 年式（8）的极限和值，以及 1973 年式（4.2）、（4.3）和等最小公倍数问题，各有独立的结论或条件。",
+          "source_statement": "Erdős 于 1970 年第 1 节印本第 123 页定义一般参数的最大避开基数，第 124 页式（1）之后称下界应给出其正确增长尺度，并指回 1964 年论文。1964 年第 645 页式（7）写出一般参数所需的上界尺度。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，局部展开最大避开基数。静态对应可逐字复核，正式 elaboration 和目标准入以同一题仓、PR 与固定提交的必需 CI 及对应运行和尝试的产物为准。",
+        "domains": "r、N、基数和 Nat.gcd 值都在自然数中。A、S 是有限集合，外层常数和不等式在实数中。题面允许 d 写成整数，任何满足条件的 d 都等于某个正整数对的最大公因数。",
+        "evidence": {
+          "audit_sha256": "1ccb89818e666f160bb7c9d65da9c948d7d0b3ced879c405f78f4b410b394ca5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd4ccc34dc7fc66b93f4e6a002b964c940ab91d7935866d5c25b93d8ac631025"
+        },
+        "nonvacuity": "A 取空集时可取基数集合包含零，每个可取基数都不超过 N。N 至少为 r 时，初段区间的所有 r 元子集进入检查，且 N 至少为 r−1 时已有 r−1 元的避开集合。",
+        "preparer": "site-publication-d5ff5b3fbaf8e508fd0f731e2d16064b0c993d72",
+        "reviewer": "site-review-IsK5-i-0EJUqAS284YfGqDBCBP5Vgvzv0fcTcawv8z0",
+        "source_sha256": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f",
+        "target_digest": "645a4f5d75935ba6a63c51454b1fd6b859372a241950812ffeef8a3d6ea1c938"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1970), §1, printed pp. 123–124, equation (1) and the conjecture immediately following it. See also Erdős (1964), printed p. 645, equation (7), and Erdős (1973), §4, printed p. 123, equation (4.1) for three elements.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proved the lower-bound scale in his 1964 paper and gave a weaker upper bound in the same theorem. Abbott and Hanson improved that upper bound in 1970, as recorded in Erdős’s 1973 survey. The conjectural upper bound on the lower-bound scale is attributed to Erdős.",
+        "revision": "d5ff5b3fbaf8e508fd0f731e2d16064b0c993d72",
+        "sha256": "7cd799f4225e0c2346287b5073fc562312ad48ff3da5e5cb279ee6d5d64fc74f"
+      },
+      "state": "ready",
+      "target_digest": "645a4f5d75935ba6a63c51454b1fd6b859372a241950812ffeef8a3d6ea1c938"
     }
   }
 }
